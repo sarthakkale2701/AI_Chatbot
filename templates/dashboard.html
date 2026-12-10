@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Smart AI Chatbot</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+        }
+
+        .navbar {
+            background: #172554;
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar h2 {
+            font-size: 22px;
+        }
+
+        .logout {
+            background: #ef4444;
+            color: white;
+            padding: 10px 18px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .container {
+            padding: 40px;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            color: #172554;
+            margin-bottom: 10px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .card h3 {
+            color: #64748b;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .chat-section {
+            margin-top: 30px;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        .chat-section h2 {
+            color: #172554;
+            margin-bottom: 12px;
+        }
+
+        .chat-section a {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 12px 22px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h2>Smart AI Chatbot</h2>
+        <a href="/logout" class="logout">Logout</a>
+    </div>
+
+    <div class="container">
+
+        <div class="welcome">
+            <h1>Welcome, {{ name }}!</h1>
+            <p>Your AI Chatbot Dashboard</p>
+        </div>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Account Status</h3>
+                <p>Active</p>
+            </div>
+
+            <div class="card">
+                <h3>AI Assistant</h3>
+                <p>Ready</p>
+            </div>
+
+            <div class="card">
+                <h3>Platform</h3>
+                <p>Online</p>
+            </div>
+        </div>
+
+        <div class="chat-section">
+            <h2>AI Chat Assistant</h2>
+            <p>Start a conversation with your smart AI assistant.</p>
+           <a href="/">Open Chatbot</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

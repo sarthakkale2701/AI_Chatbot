@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Assistant</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f4f6;
+    height: 100vh;
+    display: flex;
+    overflow: hidden;
+}
+
+.sidebar {
+    width: 270px;
+    background: #111827;
+    color: white;
+    padding: 20px 14px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+
+.new-chat {
+    padding: 14px;
+    background: #2563eb;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.new-chat:hover { background: #1d4ed8; }
+
+.history-heading {
+    color: #9ca3af;
+    padding: 20px 10px 10px;
+    font-size: 13px;
+}
+
+.history-list {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.history-row {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 5px;
+    padding: 4px;
+    border-radius: 8px;
+}
+
+.history-row:hover,
+.history-row.active {
+    background: #374151;
+}
+
+.history-item {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 5px;
+    cursor: pointer;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 14px;
+}
+
+.chat-action {
+    border: none;
+    background: transparent;
+    color: #d1d5db;
+    cursor: pointer;
+    padding: 7px 5px;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.chat-action:hover {
+    background: #4b5563;
+    color: white;
+}
+
+.delete-btn:hover { background: #dc2626; }
+
+.logout {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 15px;
+    border-top: 1px solid #374151;
+}
+
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.header {
+    height: 70px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.header h2 {
+    margin: 0;
+    color: #1e293b;
+}
+
+.status {
+    color: green;
+    font-size: 13px;
+}
+
+#chat-box {
+    flex: 1;
+    overflow-y: auto;
+    padding: 25px;
+}
+
+.welcome {
+    text-align: center;
+    margin: 100px auto;
+    color: #334155;
+}
+
+.welcome h1 { font-size: 32px; }
+
+.message {
+    max-width: 750px;
+    width: fit-content;
+    padding: 14px 18px;
+    margin: 15px auto;
+    border-radius: 13px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.user {
+    background: #2563eb;
+    color: white;
+    margin-right: max(calc((100% - 750px)/2), 0px);
+    margin-left: auto;
+}
+
+.bot {
+    background: white;
+    color: #1e293b;
+    margin-left: max(calc((100% - 750px)/2), 0px);
+    margin-right: auto;
+}
+
+.bottom-area {
+    padding: 15px 20px;
+    background: #f3f4f6;
+}
+
+.input-area {
+    max-width: 800px;
+    margin: auto;
+    display: flex;
+    gap: 10px;
+    background: white;
+    padding: 10px;
+    border-radius: 13px;
+    border: 1px solid #ddd;
+}
+
+.input-area input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 12px;
+    font-size: 15px;
+    min-width: 0;
+}
+
+.input-area button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.input-area button:disabled { opacity: .5; }
+
+.typing {
+    max-width: 800px;
+    margin: auto;
+    color: #64748b;
+    padding: 5px;
+    font-size: 13px;
+}
+
+@media(max-width:650px) {
+    .sidebar { width: 200px; }
+    #chat-box { padding: 10px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">🤖 AI Assistant</div>
+
+    <button class="new-chat" onclick="newChat()">
+        + New Chat
+    </button>
+
+    <div class="history-heading">CHAT HISTORY</div>
+
+    <div class="history-list" id="history-list">
+        Loading chats...
+    </div>
+
+    <a href="/logout" class="logout">🚪 Logout</a>
+
+</div>
+
+<div class="main">
+
+    <div class="header">
+        <h2>AI Chatbot</h2>
+        <span class="status">● Online</span>
+    </div>
+
+    <div id="chat-box">
+        <div class="welcome">
+            <h1>👋 Hello! Welcome</h1>
+            <p>How can I help you today?</p>
+        </div>
+    </div>
+
+    <div class="bottom-area">
+
+        <div class="typing" id="typing"></div>
+
+        <div class="input-area">
+
+            <input
+                type="text"
+                id="message"
+                placeholder="Ask me anything..."
+                autocomplete="off"
+            >
+
+            <button id="send-btn" onclick="sendMessage()">
+                Send ➤
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+let currentConversationId = null;
+
+const chatBox = document.getElementById("chat-box");
+const messageInput = document.getElementById("message");
+const sendBtn = document.getElementById("send-btn");
+const historyList = document.getElementById("history-list");
+const typing = document.getElementById("typing");
+
+
+// SERVER RESPONSE
+
+async function getResponseData(response) {
+
+    const text = await response.text();
+
+    console.log("URL:", response.url);
+    console.log("STATUS:", response.status);
+    console.log("RESPONSE:", text);
+
+    try {
+        return JSON.parse(text);
+    } catch (error) {
+        throw new Error(
+            "Server response JSON nahi. Status: " + response.status +
+            "\nURL: " + response.url
+        );
+    }
+}
+
+
+// WELCOME
+
+function showWelcome() {
+
+    chatBox.innerHTML = `
+        <div class="welcome">
+            <h1>👋 Hello! Welcome</h1>
+            <p>How can I help you today?</p>
+        </div>
+    `;
+
+}
+
+
+// ADD MESSAGE
+
+function addMessage(text, type) {
+
+    const welcome = document.querySelector(".welcome");
+
+    if (welcome) welcome.remove();
+
+    const div = document.createElement("div");
+
+    div.className = "message " + type;
+    div.textContent = text;
+
+    chatBox.appendChild(div);
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+}
+
+
+// LOAD CHATS
+
+async function loadChats() {
+
+    historyList.textContent = "Loading chats...";
+
+    try {
+
+        const response = await fetch("/conversations");
+        const data = await getResponseData(response);
+
+        if (!response.ok) {
+            throw new Error(data.error || "Unable to load chats");
+        }
+
+        historyList.innerHTML = "";
+
+        if (!data.conversations || data.conversations.length === 0) {
+            historyList.textContent = "No chat history yet";
+            return;
+        }
+
+        data.conversations.forEach(chat => {
+
+            const row = document.createElement("div");
+            row.className = "history-row";
+
+            if (String(chat.id) === String(currentConversationId)) {
+                row.classList.add("active");
+            }
+
+            const item = document.createElement("div");
+            item.className = "history-item";
+            item.textContent = chat.title || "New Chat";
+
+            item.addEventListener("click", function() {
+                openChat(chat.id);
+            });
+
+            const renameBtn = document.createElement("button");
+            renameBtn.className = "chat-action";
+            renameBtn.textContent = "✏️";
+            renameBtn.title = "Rename Chat";
+            renameBtn.type = "button";
+
+            renameBtn.addEventListener("click", function(event) {
+                event.preventDefault();
+                event.stopPropagation();
+
+                renameChat(chat.id, chat.title || "New Chat");
+            });
+
+            const deleteBtn = document.createElement("button");
+            deleteBtn.className = "chat-action delete-btn";
+            deleteBtn.textContent = "🗑️";
+            deleteBtn.title = "Delete Chat";
+            deleteBtn.type = "button";
+
+            deleteBtn.addEventListener("click", function(event) {
+                event.preventDefault();
+                event.stopPropagation();
+
+                deleteChat(chat.id);
+            });
+
+            row.appendChild(item);
+            row.appendChild(renameBtn);
+            row.appendChild(deleteBtn);
+
+            historyList.appendChild(row);
+
+        });
+
+    } catch (error) {
+
+        historyList.textContent = "Unable to load chats";
+        console.error("LOAD CHATS ERROR:", error);
+
+    }
+
+}
+
+
+// NEW CHAT
+
+async function newChat() {
+
+    try {
+
+        const response = await fetch("/new_chat", {
+            method: "POST"
+        });
+
+        const data = await getResponseData(response);
+
+        if (!response.ok) {
+            throw new Error(data.error || "Unable to create chat");
+        }
+
+        currentConversationId = data.conversation_id;
+
+        showWelcome();
+        messageInput.focus();
+
+        await loadChats();
+
+    } catch (error) {
+
+        alert(error.message);
+        console.error(error);
+
+    }
+
+}
+
+
+// OPEN CHAT
+
+async function openChat(id) {
+
+    try {
+
+        const response = await fetch(`/history/${id}`);
+        const data = await getResponseData(response);
+
+        if (!response.ok) {
+            throw new Error(data.error || "Unable to open chat");
+        }
+
+        currentConversationId = id;
+        chatBox.innerHTML = "";
+
+        if (!data.history || data.history.length === 0) {
+            showWelcome();
+        } else {
+            data.history.forEach(chat => {
+                addMessage(chat.question, "user");
+                addMessage(chat.answer, "bot");
+            });
+        }
+
+        await loadChats();
+
+    } catch (error) {
+
+        alert(error.message);
+        console.error(error);
+
+    }
+
+}
+
+
+// RENAME CHAT
+
+async function renameChat(id, oldTitle) {
+
+    const newTitle = prompt("Enter new chat name:", oldTitle);
+
+    if (newTitle === null) return;
+
+    if (!newTitle.trim()) {
+        alert("Chat name cannot be empty!");
+        return;
+    }
+
+    try {
+
+        const response = await fetch(
+            window.location.origin + `/rename_chat/${encodeURIComponent(id)}`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify({
+                    title: newTitle.trim()
+                })
+            }
+        );
+
+        const data = await getResponseData(response);
+
+        if (!response.ok) {
+            throw new Error(data.error || "Rename failed. Status: " + response.status);
+        }
+
+        alert("Chat renamed successfully!");
+
+        await loadChats();
+
+    } catch (error) {
+
+        alert(error.message);
+        console.error("RENAME ERROR:", error);
+
+    }
+
+}
+
+
+// DELETE CHAT
+
+async function deleteChat(id) {
+
+    const confirmDelete = confirm(
+        "Are you sure you want to delete this chat?"
+    );
+
+    if (!confirmDelete) return;
+
+    try {
+
+        const response = await fetch(
+            window.location.origin + `/delete_chat/${encodeURIComponent(id)}`,
+            {
+                method: "POST",
+                headers: {
+                    "Accept": "application/json"
+                }
+            }
+        );
+
+        const data = await getResponseData(response);
+
+        if (!response.ok) {
+            throw new Error(data.error || "Delete failed. Status: " + response.status);
+        }
+
+        if (String(currentConversationId) === String(id)) {
+            currentConversationId = null;
+            showWelcome();
+        }
+
+        alert("Chat deleted successfully!");
+
+        await loadChats();
+
+    } catch (error) {
+
+        alert(error.message);
+        console.error("DELETE ERROR:", error);
+
+    }
+
+}
+
+
+// SEND MESSAGE
+
+async function sendMessage() {
+
+    const message = messageInput.value.trim();
+
+    if (!message) return;
+
+    sendBtn.disabled = true;
+
+    addMessage(message, "user");
+
+    messageInput.value = "";
+
+    typing.textContent = "AI is thinking...";
+
+    try {
+
+        const response = await fetch("/chat", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                message: message,
+                conversation_id: currentConversationId
+            })
+
+        });
+
+        const data = await getResponseData(response);
+
+        if (!response.ok) {
+            throw new Error(data.error || "Something went wrong");
+        }
+
+        addMessage(data.answer || "No response received.", "bot");
+
+        if (data.conversation_id) {
+            currentConversationId = data.conversation_id;
+        }
+
+        await loadChats();
+
+    } catch (error) {
+
+        addMessage("Error: " + error.message, "bot");
+        console.error(error);
+
+    } finally {
+
+        typing.textContent = "";
+        sendBtn.disabled = false;
+        messageInput.focus();
+
+    }
+
+}
+
+
+// ENTER KEY
+
+messageInput.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+        sendMessage();
+    }
+
+});
+
+
+// INITIAL LOAD
+
+loadChats();
+
+</script>
+
+</body>
+</html>
