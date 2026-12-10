@@ -1,82 +1,70 @@
 # 🤖 Smart AI Chatbot
 
-<p align="center">
-  <b>An Intelligent AI Chatbot Web Application</b><br>
-  Built with Python, Flask, MySQL and Google Gemini AI
-</p>
+**Intelligent AI Chatbot Web Application**
+
+A Python-based web application designed to provide AI-powered conversations, manage chat history, and organize multiple conversations in one place.
 
 ---
 
 ## 📌 About The Project
 
-Smart AI Chatbot is an intelligent web-based chatbot application developed using Python Flask, MySQL and Google Gemini AI.
+Smart AI Chatbot is a user-friendly web application that allows users to interact with an AI assistant using Google Gemini AI.
 
-This application allows users to create accounts, securely log in and communicate with an AI assistant. Users can also manage their conversations through chat history, rename and delete features.
+It provides a centralized platform where users can register, log in, create new chats, view previous conversations, rename chats, and delete unwanted conversations.
+
+---
 
 ## ✨ Key Features
 
-- 🔐 User Registration and Login
-- 🚪 Secure Logout System
-- 🤖 AI-Powered Chat using Google Gemini API
-- 💬 Interactive Chat Experience
-- ➕ Create New Conversations
-- 📚 View Chat History
-- ✏️ Rename Existing Chats
-- 🗑️ Delete Conversations
-- 🗄️ MySQL Database Integration
-- 🎨 Clean and User-Friendly Interface
+### 🔐 User Authentication
+
+- User Registration
+- Secure Login
+- Logout Functionality
+- User-specific Access
+
+### 📊 Dashboard Overview
+
+- User Dashboard
+- Access AI Chatbot
+- View Previous Conversations
+- Manage Chat History
+
+### 🤖 AI Chatbot
+
+- AI-Powered Chat using Google Gemini API
+- Send Messages to AI Assistant
+- Receive AI-Generated Responses
+- Interactive Chat Interface
+
+### 💬 Chat Management
+
+- Create New Chats
+- View Chat History
+- Rename Existing Chats
+- Delete Conversations
+- Store Chat Conversations
+
+### 🗄️ Database Management
+
+- MySQL Database Integration
+- Store User Information
+- Store Conversations
+- Maintain Chat History
+
+---
 
 ## 🛠️ Technologies Used
 
 | Technology | Purpose |
 |---|---|
-| Python | Backend Programming |
-| Flask | Web Framework |
-| HTML5 | Page Structure |
+| Python | Backend Development |
+| Flask | Web Application Framework |
+| HTML5 | Web Page Structure |
 | CSS3 | User Interface Design |
 | JavaScript | Frontend Interaction |
 | MySQL | Database Management |
 | Google Gemini AI | AI Chat Responses |
-
----
-
-## 📸 Project Screenshots
-
-### 1. 📝 Register Page
-
-New users can create an account.
-
-![Register Page](./screenshots/register.png)
-
-### 2. 🔐 Login Page
-
-Registered users can securely access their accounts.
-
-![Login Page](./screenshots/login.png)
-
-### 3. 📊 Dashboard
-
-The main dashboard provides access to chatbot features.
-
-![Dashboard](./screenshots/dashboard.png)
-
-### 4. 🤖 AI Chatbot
-
-Chat with the AI assistant and get intelligent responses.
-
-![AI Chatbot](./screenshots/chatbot.png)
-
-### 5. 💬 Chat History
-
-View previously created conversations.
-
-![Chat History](./screenshots/history.png)
-
-### 6. 🗑️ Delete Chat
-
-Manage conversations by deleting unwanted chats.
-
-![Delete Chat](./screenshots/delete.png)
 
 ---
 
@@ -88,8 +76,8 @@ AI_Chatbot/
 ├── app.py
 ├── db.py
 ├── requirements.txt
-├── README.md
 ├── .gitignore
+├── README.md
 │
 ├── templates/
 │   ├── login.html
@@ -108,43 +96,54 @@ AI_Chatbot/
 
 ---
 
-## ⚙️ Installation & Setup
+## ⚙️ Application Requirements
 
-Follow these steps to run the project on your local machine.
+- Python 3.x
+- Flask
+- MySQL Server
+- Google Gemini API Key
+- HTML5
+- CSS3
+- JavaScript
+- Required Python Dependencies
 
-### Step 1: Clone the Repository
+---
+
+## ▶️ Run The Application
+
+### 1. Clone Repository
 
 ```bash
 git clone https://github.com/sarthakkale2701/AI_Chatbot.git
 ```
 
-### Step 2: Open Project Folder
+### 2. Open Project Folder
 
 ```bash
 cd AI_Chatbot
 ```
 
-### Step 3: Create Virtual Environment
+### 3. Create Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-### Step 4: Activate Virtual Environment (Windows)
+### 4. Activate Virtual Environment
 
 ```bash
 venv\Scripts\activate
 ```
 
-### Step 5: Install Dependencies
+### 5. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Step 6: Configure Environment Variables
+### 6. Configure Environment Variables
 
-Create a `.env` file in the project root directory.
+Create a `.env` file in the project folder.
 
 Add your Google Gemini API key:
 
@@ -152,67 +151,82 @@ Add your Google Gemini API key:
 GEMINI_API_KEY=your_api_key_here
 ```
 
-Replace `your_api_key_here` with your own API key.
+### 7. Configure MySQL Database
 
-**Important:** Never upload your `.env` file or API key to GitHub.
-
-### Step 7: Configure MySQL Database
-
-- Install and start MySQL.
+- Start MySQL Server.
 - Configure database connection details in `db.py`.
-- Make sure the required database and tables are available.
+- Ensure the required database and tables are created.
 
-### Step 8: Run the Application
+### 8. Run The Application
 
 ```bash
 python app.py
 ```
 
-### Step 9: Open in Browser
-
-Visit:
+### 9. Open In Browser
 
 ```text
 http://127.0.0.1:5000/
 ```
 
-Your Smart AI Chatbot application is now ready!
-
 ---
 
-## 🔐 Security
+## 🎯 Project Objectives
 
-- Passwords are protected using password hashing.
-- API keys are stored in environment variables.
-- User authentication is managed through Flask sessions.
-- Sensitive files are excluded using `.gitignore`.
+- Provide an interactive AI chatting experience.
+- Make AI assistance easily accessible.
+- Manage multiple conversations.
+- Maintain chat history.
+- Provide secure user authentication.
+- Store user and conversation data efficiently.
 
 ---
 
 ## 🚀 Future Enhancements
 
-- 🎤 Voice Input and Output
-- 🌙 Dark Mode
-- 📱 Improved Mobile Responsiveness
-- 💡 Additional AI Features
-- 📎 File Upload Support
+- Voice Input and Output
+- Dark Mode
+- File Upload Support
+- Improved Mobile Responsiveness
+- Advanced AI Features
+- Chat Export Functionality
 
 ---
 
-## 👨‍💻 Developed By
+## 📸 Application Screenshots
 
-### **Sarthak Kale**
+### 1. Register Page
 
-GitHub Profile:  
+![Register Page](screenshots/register.png)
+
+### 2. Login Page
+
+![Login Page](screenshots/login.png)
+
+### 3. Dashboard
+
+![Dashboard](screenshots/dashboard.png)
+
+### 4. AI Chatbot
+
+![AI Chatbot](screenshots/chatbot.png)
+
+### 5. Chat History
+
+![Chat History](screenshots/history.png)
+
+### 6. Delete Chat
+
+![Delete Chat](screenshots/delete.png)
+
+---
+
+## 👨‍💻 Developer
+
+**Sarthak Kale**
+
+GitHub:  
 https://github.com/sarthakkale2701
+```
 
-Project Repository:  
-https://github.com/sarthakkale2701/AI_Chatbot
 
----
-
-<p align="center">
-  ⭐ If you like this project, consider giving it a star!
-  <br><br>
-  Made with ❤️ by Sarthak Kale
-</p>
