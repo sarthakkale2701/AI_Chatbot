@@ -195,29 +195,43 @@ http://127.0.0.1:5000/
 
 ## 📸 Application Screenshots
 
+
+
 ### 1. Register Page
 
 ![Register Page](screenshots/register.png)
+
+
 
 ### 2. Login Page
 
 ![Login Page](screenshots/login.png)
 
+
+
 ### 3. Dashboard
 
 ![Dashboard](screenshots/dashboard.png)
+
+
 
 ### 4. AI Chatbot
 
 ![AI Chatbot](screenshots/chatbot.png)
 
+
+
 ### 5. Chat History
 
 ![Chat History](screenshots/history.png)
 
+
+
 ### 6. Delete Chat
 
 ![Delete Chat](screenshots/delete.png)
+
+
 
 ---
 
