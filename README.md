@@ -28,37 +28,30 @@ Smart AI Chatbot is a web-based chatbot application developed using Python Flask
 
 ---
 
-📸 Project Screenshots
-
-1. 📝 Register Page
-
-"Register Page" (register.png)
-
-2. 🔐 Login Page
-
-"Login Page" (login.png)
-
-3. 📊 Dashboard
-
-"Dashboard" (dashboard.png)
-
-4. 🤖 AI Chatbot
-
-"AI Chatbot" (chatbot.png)
-
-5. 💬 Chat History
-
-"Chat History" (history.png)
-
-6. 🗑️ Delete Chat
-
-"Delete Chat" (delete.png)
 
 ---
 
 📂 Project Structure
 
-AI_Chatbot/
+AI_Chatbot/## 📸 Project Screenshots
+
+### 1. 📝 Register Page
+![Register Page](./screenshots/register.png)
+
+### 2. 🔐 Login Page
+![Login Page](./screenshots/login.png)
+
+### 3. 📊 Dashboard
+![Dashboard](./screenshots/dashboard.png)
+
+### 4. 🤖 AI Chatbot
+![AI Chatbot](./screenshots/chatbot.png)
+
+### 5. 💬 Chat History
+![Chat History](./screenshots/history.png)
+
+### 6. 🗑️ Delete Chat
+![Delete Chat](./screenshots/delete.png)
 │
 ├── app.py
 ├── db.py
